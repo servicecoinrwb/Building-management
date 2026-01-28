@@ -63,6 +63,17 @@ export default function App() {
   // Logic Visualization State
   const [activeNodes, setActiveNodes] = useState([]);
 
+  // --- Dynamic Favicon Injection ---
+  useEffect(() => {
+    // This injects a favicon into the head to prevent 404 errors on deployment
+    const link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+    link.type = 'image/svg+xml';
+    link.rel = 'shortcut icon';
+    // Using the 'Activity' icon path for the favicon
+    link.href = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%233b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>';
+    document.getElementsByTagName('head')[0].appendChild(link);
+  }, []);
+
   // --- Simulation Logic Loop ---
   useEffect(() => {
     const timer = setInterval(() => {
